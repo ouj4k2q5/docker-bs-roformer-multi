@@ -26,6 +26,10 @@ RUN python3 -m pip install --no-cache-dir \
 RUN mkdir -p /data/models && \
     bs-roformer-download --model roformer-model-bs-roformer-sw-by-jarredou --output-dir /data/models
 
+# Apply local patches to upstream warnings that are not yet fixed in the pinned commit.
+COPY patches/apply_patches.py /tmp/apply_patches.py
+RUN python3 /tmp/apply_patches.py
+
 COPY run.sh /run.sh
 RUN chmod +x /run.sh
 
