@@ -21,6 +21,7 @@ endif
 # Construct commands
 docker-run-command = docker run --rm -i \
 	--name=bs-roformer-multi \
+	--user $(shell id -u):$(shell id -g) \
 	$(docker-gpu-option) \
 	-v $(current-dir)input:/data/input \
 	-v $(current-dir)output:/data/output \
